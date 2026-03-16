@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DummyStream — Account & Billing</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* Optional: ensure modal backdrop blocks interaction when visible */
+    [data-modal-backdrop].modal-visible { display: block; }
+  </style>
+</head>
+<body class="min-h-screen bg-slate-900 text-white font-sans antialiased">
+  <!-- Navigation header -->
+  <header class="border-b border-slate-700/60 bg-slate-900/95 backdrop-blur-sm sticky top-0 z-10">
+    <div class="max-w-4xl mx-auto px-6 py-4 flex items-center justify-between">
+      <span class="text-xl font-bold tracking-tight text-white">DummyStream</span>
+      <span class="text-slate-300 text-sm">Welcome back, User</span>
+    </div>
+  </header>
+
+  <main class="max-w-2xl mx-auto px-6 py-12">
+    <!-- Billing & Subscription card -->
+    <section class="rounded-xl border border-slate-600/50 bg-slate-800/50 shadow-xl p-6">
+      <h1 class="text-2xl font-semibold text-white mb-6">Billing & Subscription</h1>
+
+      <div id="subscription-info" class="space-y-2 mb-6">
+        <p class="text-slate-200">
+          <span class="text-slate-400">Plan:</span>
+          <span id="plan-text">Premium Tier - $14.99/mo</span>
+        </p>
+        <p class="text-slate-400 text-sm" id="billing-date-text">Next billing date: Tomorrow</p>
+      </div>
+
+      <div id="cancel-button-container">
+        <button
+          type="button"
+          id="initiate-cancel-btn"
+          data-testid="initiate-cancel-btn"
+          class="px-5 py-2.5 rounded-lg bg-red-600 hover:bg-red-500 active:bg-red-700 text-white font-medium transition-colors"
+        >
+          Cancel Subscription
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Confirmation modal (hidden by default) -->
+  <div
+    id="cancel-modal"
+    data-modal-backdrop
+    class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-title"
+  >
+    <div class="w-full max-w-md rounded-xl border border-slate-600/50 bg-slate-800 shadow-2xl p-6">
+      <h2 id="modal-title" class="text-lg font-semibold text-white mb-3">
+        Are you sure you want to cancel?
+      </h2>
+      <p class="text-slate-300 mb-6">
+        You will lose access to all premium shows.
+      </p>
+      <div class="flex gap-3 justify-end">
+        <button
+          type="button"
+          id="keep-plan-btn"
+          class="px-4 py-2 rounded-lg bg-slate-600 hover:bg-slate-500 text-white font-medium transition-colors"
+        >
+          Keep Plan
+        </button>
+        <button
+          type="button"
+          id="confirm-cancel-btn"
+          data-testid="confirm-cancel-btn"
+          class="px-4 py-2 rounded-lg bg-red-600 hover:bg-red-500 text-white font-medium transition-colors"
+        >
+          Confirm Cancellation
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const modal = document.getElementById('cancel-modal');
+      const initiateBtn = document.getElementById('initiate-cancel-btn');
+      const keepPlanBtn = document.getElementById('keep-plan-btn');
+      const confirmCancelBtn = document.getElementById('confirm-cancel-btn');
+      const planText = document.getElementById('plan-text');
+      const billingDateText = document.getElementById('billing-date-text');
+      const cancelButtonContainer = document.getElementById('cancel-button-container');
+
+      function showModal() {
+        modal.classList.remove('hidden');
+      }
+
+      function hideModal() {
+        modal.classList.add('hidden');
+      }
+
+      function applyCancellation() {
+        hideModal();
+        planText.textContent = 'Status: Canceled (Effective End of Billing Cycle)';
+        planText.className = 'text-green-400';
+        billingDateText.classList.add('hidden');
+        if (initiateBtn && initiateBtn.parentNode) {
+          initiateBtn.remove();
+        }
+      }
+
+      initiateBtn.addEventListener('click', showModal);
+      keepPlanBtn.addEventListener('click', hideModal);
+      confirmCancelBtn.addEventListener('click', applyCancellation);
+    })();
+  </script>
+</body>
+</html>
